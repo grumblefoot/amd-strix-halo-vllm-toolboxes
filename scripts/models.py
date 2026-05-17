@@ -16,6 +16,22 @@ MODEL_TABLE = {
         "max_tokens": "32768"
     },
 
+    "google/gemma-4-E4B-it": {
+        "trust_remote": False,
+        "enforce_eager": False,
+        "valid_tp": [1],
+        "max_num_seqs": "128",
+        "max_tokens": "131072"
+    },
+
+    "Qwen/Qwen2.5-Coder-7B-Instruct": {
+        "trust_remote": False,
+        "enforce_eager": False,
+        "valid_tp": [1],
+        "max_num_seqs": "64",
+        "max_tokens": "32768"
+    },
+
     "google/gemma-4-31B-it": {
         "trust_remote": False,
         "enforce_eager": False,
