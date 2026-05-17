@@ -6,42 +6,11 @@ TOOLBOX_NAME="vllm"
 IMAGE_REPO="docker.io/kyuz0/vllm-therock-gfx1151"
 
 # --- Channel selection (stable / latest) ---
-resolve_channel() {
-    local arg="${1:-}"
-    case "$arg" in
-        stable)  echo "stable" ;;
-        latest)  echo "latest" ;;
-        "")
-            # Interactive menu
-            echo "" >&2
-            echo "Which image channel do you want?" >&2
-            echo "  1) stable  — Last verified working build (recommended)" >&2
-            echo "  2) latest  — Absolute latest build (may be unstable)" >&2
-            echo "" >&2
-            read -rp "Choice [1]: " choice
-            case "${choice:-1}" in
-                1|stable)  echo "stable" ;;
-                2|latest)  echo "latest" ;;
-                *)
-                    echo "Invalid choice: $choice" >&2
-                    exit 1
-                    ;;
-            esac
-            ;;
-        *)
-            echo "Usage: $0 [stable|latest]" >&2
-            echo "  stable  — Pull the last verified working build (default)" >&2
-            echo "  latest  — Pull the absolute latest build" >&2
-            exit 1
-            ;;
-    esac
-}
-
-CHANNEL="$(resolve_channel "${1:-}")"
+CHANNEL="stable"
 IMAGE="${IMAGE_REPO}:${CHANNEL}"
 
 # Base options
-OPTIONS="--device /dev/dri --device /dev/kfd --group-add video --group-add render --security-opt seccomp=unconfined"
+OPTIONS="--device /dev/dri --device /dev/kfd --group-add video --group-add render --security-opt seccomp=unconfined -v /home/osmon/.cache/huggingface:/home/osmon/.cache/huggingface:Z"
 
 # Check for InfiniBand devices
 if [ -d "/dev/infiniband" ]; then
