@@ -1,0 +1,24 @@
+============ Serving Benchmark Result (Gemma 4 E4B Optimized) ============
+Successful requests:                     20        
+Failed requests:                         0         
+Benchmark duration (s):                  52.57     
+Total input tokens:                      4436      
+Total generated tokens:                  4901      
+Request throughput (req/s):              0.38      
+Output token throughput (tok/s):         93.22     
+Peak output token throughput (tok/s):    230.00    
+Peak concurrent requests:                20.00     
+Total token throughput (tok/s):          177.60    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1707.14   
+Median TTFT (ms):                        1778.62   
+P99 TTFT (ms):                           1780.07   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          91.48     
+Median TPOT (ms):                        64.97     
+P99 TPOT (ms):                           450.97    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           62.43     
+Median ITL (ms):                         64.02     
+P99 ITL (ms):                            74.00     
+==================================================
